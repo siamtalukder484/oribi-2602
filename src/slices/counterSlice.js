@@ -1,0 +1,31 @@
+import { createSlice } from '@reduxjs/toolkit'
+
+const initialState = {
+  value: 50
+}
+
+export const counterSlice = createSlice({
+  name: 'counter',
+  initialState,
+  reducers: {
+    increment: state => {
+      state.value += 1
+        // console.log(state.value)
+    },
+    decrement: state => {
+      state.value -= 1
+    },
+    incrementByAmount: (state, action) => {
+      state.value += action.payload
+    // console.log(action.payload)
+    }
+  }
+})
+
+
+export const { increment, decrement, incrementByAmount } = counterSlice.actions
+
+
+export const selectCount = (state) => state.counter.value
+
+export default counterSlice.reducer
